@@ -21,6 +21,8 @@
     </nav>
   </header>
 
+  <main id="contenido">
+
   <p class="breadcrumb"><a href="../../index.html">Inicio</a> / <a href="index.html">Sistemas Operativos 1</a> / Unidad 2</p>
 
   <h1>Unidad 2: Funcionamiento de un Sistema Operativo</h1>
@@ -156,8 +158,8 @@
   </table>
 
   <figure class="diagram">
-    <svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dtitle1">
-      <title id="dtitle1">Las interrupciones como mecanismos de comunicación</title>
+    <svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dtitle1" aria-describedby="ddesc1">
+      <title id="dtitle1">Las interrupciones como mecanismos de comunicación</title><desc id="ddesc1">En el centro, el sistema operativo. Le llegan tres flechas: desde los dispositivos (hardware), rotulada interrupción de hardware; desde los procesos, rotulada interrupción de software; y desde el procesador, rotulada trampa.</desc>
       <circle cx="280" cy="160" r="70" fill="#f6d365" stroke="#c9a227" stroke-width="1.5"/>
       <text x="280" y="155" text-anchor="middle" font-size="16" font-weight="700" fill="#3a2f00">Sistema</text>
       <text x="280" y="175" text-anchor="middle" font-size="16" font-weight="700" fill="#3a2f00">operativo</text>
@@ -274,8 +276,8 @@
   <p>La jerarquía de E/S es un modelo que describe cómo el sistema operativo maneja las operaciones de entrada y salida a través de diferentes capas. Estas capas incluyen el hardware físico, los controladores, el sistema de archivos, y las bibliotecas de E/S, hasta llegar a las aplicaciones de usuario que realizan las operaciones finales.</p>
 
   <figure class="diagram">
-    <svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dtitle2">
-      <title id="dtitle2">Jerarquía de Entrada/Salida</title>
+    <svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dtitle2" aria-describedby="ddesc2">
+      <title id="dtitle2">Jerarquía de Entrada/Salida</title><desc id="ddesc2">Seis capas apiladas, de arriba hacia abajo: aplicaciones de usuario; bibliotecas de entrada/salida (fopen, fclose, printf); sistema de archivos; sistema de E/S genérico (colas, buffering, caching); controladores de dispositivos y manejadores de interrupciones; y hardware (discos, teclados, pantallas).</desc>
       <g font-size="13" font-family="inherit">
         <rect x="40" y="15" width="480" height="40" rx="8" fill="#a6e3ae" stroke="#4caf60"/>
         <text x="280" y="40" text-anchor="middle" fill="#0f3d17">Aplicaciones de usuario</text>
@@ -318,8 +320,8 @@
   <p>Los controladores de dispositivos necesitan privilegios suficientes para interactuar directamente con el hardware, lo que normalmente justificaría su ejecución en el Anillo 0. Sin embargo, otorgarles acceso total al sistema puede ser un riesgo, ya que podrían acceder a memoria o recursos críticos no relacionados con su tarea. Por esta razón, lo más adecuado sería que los controladores de dispositivos se ejecuten en un <strong>anillo de protección intermedio</strong>, que les permita comunicarse eficazmente con el hardware sin comprometer la seguridad del sistema al restringir su acceso a memoria y recursos ajenos a su función específica.</p>
 
   <figure class="diagram">
-    <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dtitle3">
-      <title id="dtitle3">Anillos de protección</title>
+    <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dtitle3" aria-describedby="ddesc3">
+      <title id="dtitle3">Anillos de protección</title><desc id="ddesc3">Cuatro anillos concéntricos. En el centro, el anillo 0, el kernel, con más privilegios. Hacia afuera, el anillo 1 y el anillo 2, con los drivers, y el anillo 3, con las aplicaciones, que tiene menos privilegios.</desc>
       <circle cx="200" cy="190" r="175" fill="#a6e3ae" stroke="#4caf60"/>
       <circle cx="200" cy="190" r="135" fill="#d7ec9a" stroke="#a9c93f"/>
       <circle cx="200" cy="190" r="95" fill="#fbe7a1" stroke="#c9a227"/>
@@ -346,7 +348,7 @@
   <h4>4.2.2 Intercambio (Swapping)</h4>
   <p>El intercambio (swapping) es un método básico para gestionar la memoria y resolver los problemas de protección y reubicación. Este mecanismo mueve procesos completos entre la memoria principal (RAM) y el almacenamiento secundario (como discos duros o SSD) para liberar espacio y permitir la multitarea.</p>
 
-  <p><strong>4.2.2.1 Traducción de Dirección Virtual a Real en el Intercambio</strong></p>
+  <h5>4.2.2.1 Traducción de Dirección Virtual a Real en el Intercambio</h5>
   <p>El procesador utiliza dos registros clave:</p>
   <ul>
     <li><strong>Registro Base:</strong> contiene la dirección de memoria física donde comienza el proceso en la RAM.</li>
@@ -358,10 +360,10 @@
     <li><strong>Traducción:</strong> si la dirección virtual es válida, se suma al valor del registro base para obtener la dirección física real.</li>
   </ul>
 
-  <p><strong>4.2.2.2 Protección en el Intercambio</strong></p>
+  <h5>4.2.2.2 Protección en el Intercambio</h5>
   <p>Los registros base y límite garantizan que el proceso solo pueda acceder a su espacio asignado. Si un proceso intenta acceder a una dirección fuera de su rango, el procesador bloquea el acceso y genera una interrupción.</p>
 
-  <p><strong>4.2.2.3 Limitaciones del Intercambio</strong></p>
+  <h5>4.2.2.3 Limitaciones del Intercambio</h5>
   <ul>
     <li>El intercambio requiere mover procesos completos entre RAM y almacenamiento secundario, lo que puede ser lento y consume recursos.</li>
     <li>Es ineficiente para manejar procesos grandes o un gran número de procesos.</li>
@@ -370,7 +372,7 @@
   <h4>4.2.3 Paginación</h4>
   <p>La paginación es un método más avanzado que divide tanto la memoria virtual como la memoria física en bloques de tamaño fijo llamados <strong>páginas</strong> y <strong>marcos</strong>, respectivamente. Este método resuelve los problemas de protección y reubicación de manera más eficiente y flexible que el intercambio.</p>
 
-  <p><strong>4.2.3.1 Traducción de Dirección Virtual a Real en la Paginación</strong></p>
+  <h5>4.2.3.1 Traducción de Dirección Virtual a Real en la Paginación</h5>
   <p>El procesador utiliza una estructura llamada <strong>tabla de páginas</strong>, que mapea las páginas virtuales del proceso a los marcos físicos en la RAM.</p>
   <ul>
     <li><strong>Estructura de la dirección virtual:</strong> se divide en dos partes — el <em>número de página</em> (identifica la página en el espacio virtual del proceso) y el <em>desplazamiento dentro de la página</em> (especifica la ubicación exacta dentro de esa página).</li>
@@ -379,8 +381,8 @@
   </ul>
 
   <figure class="diagram">
-    <svg viewBox="0 0 560 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dtitle4">
-      <title id="dtitle4">Conversión de dirección virtual a física con paginación</title>
+    <svg viewBox="0 0 560 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dtitle4" aria-describedby="ddesc4">
+      <title id="dtitle4">Conversión de dirección virtual a física con paginación</title><desc id="ddesc4">Dos procesos, A y B, cada uno con su tabla de páginas. Cada entrada de la tabla apunta a un marco de la memoria física. Los marcos de A y de B quedan repartidos y mezclados en la memoria, no necesariamente contiguos.</desc>
       <rect x="20" y="20" width="130" height="140" rx="10" fill="#a9e0d8" stroke="#3f9c8c"/>
       <text x="85" y="45" text-anchor="middle" font-size="12" fill="#123c34">Proceso A</text>
       <rect x="55" y="60" width="60" height="90" fill="#f6d365" stroke="#c9a227"/>
@@ -414,7 +416,7 @@
     <figcaption>Figura 3: Conversión de dirección virtual a física con paginación. Las páginas de un mismo proceso pueden ubicarse en marcos no contiguos de memoria física.</figcaption>
   </figure>
 
-  <p><strong>4.2.3.2 Ventajas de la Paginación sobre el Intercambio</strong></p>
+  <h5>4.2.3.2 Ventajas de la Paginación sobre el Intercambio</h5>
   <ul>
     <li><strong>Flexibilidad en la ubicación de los procesos:</strong> en el intercambio, un proceso debe ocupar un bloque contiguo de memoria física, lo que puede fragmentar la memoria. En la paginación, las páginas de un proceso pueden distribuirse en diferentes marcos de la memoria física, eliminando la necesidad de bloques contiguos.</li>
     <li><strong>Mejor uso de la memoria:</strong> la paginación permite cargar solo las páginas necesarias de un proceso, mientras que el intercambio requiere cargar el proceso completo. Esto optimiza el uso de la RAM y permite que más procesos se ejecuten simultáneamente.</li>
@@ -489,8 +491,8 @@
   <p><em>Ejemplo:</em> un proceso que estaba esperando la entrada de un usuario mediante teclado se desbloquea cuando el usuario escribe los datos, y queda listo para volver a ejecutarse.</p>
 
   <figure class="diagram">
-    <svg viewBox="0 0 560 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dtitle5">
-      <title id="dtitle5">Estados de un proceso</title>
+    <svg viewBox="0 0 560 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dtitle5" aria-describedby="ddesc5">
+      <title id="dtitle5">Estados de un proceso</title><desc id="ddesc5">Tres estados: en ejecución, listo y bloqueado. De listo a en ejecución, lo selecciona el planificador. De en ejecución a listo, por una interrupción del temporizador de reloj. De en ejecución a bloqueado, cuando llama al sistema para esperar un suceso externo. De bloqueado a listo, cuando sucede el evento externo. No hay paso directo de bloqueado a en ejecución.</desc>
       <circle cx="280" cy="70" r="65" fill="#a9b8f2" stroke="#5b6fd6"/>
       <text x="280" y="75" text-anchor="middle" font-size="14" fill="#1c2560">En ejecución</text>
 
@@ -529,6 +531,8 @@
     <a href="index.html">← Volver a Sistemas Operativos 1</a>
     <a href="#s1">Volver arriba ↑</a>
   </div>
+
+  </main>
 
   <footer class="site-footer">
     <span>Sistemas Operativos 1, Unidad 2 · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a></span>

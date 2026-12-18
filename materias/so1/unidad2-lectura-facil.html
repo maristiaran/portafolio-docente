@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unidad 2 en lectura fácil — SO1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+  .lf p, .lf li { font-family: var(--sans); font-size: 1.12rem; line-height: 1.7; text-align: left; }
+  .lf ul { padding-left: 1.2rem; }
+  .lf dt { font-family: var(--sans); font-weight: 700; margin-top: .9rem; }
+  .lf dd { margin: .2rem 0 0 0; font-family: var(--sans); font-size: 1.08rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site-header">
+    <a class="brand" href="../../index.html">Martin Aristiaran</a>
+    <nav class="top-nav" aria-label="Principal">
+      <a href="../../index.html#recorrido">Recorrido B2</a>
+      <a href="../../index.html#materiales" aria-current="page">Materiales</a>
+      <a href="https://github.com/maristiaran/portafolio-docente" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="contenido">
+  <p class="breadcrumb"><a href="../../index.html">Inicio</a> / <a href="index.html">Sistemas Operativos 1</a> / Unidad 2 en lectura fácil</p>
+
+  <h1>La Unidad 2 en lectura fácil</h1>
+  <p class="lead">Cómo funciona un sistema operativo, contado con frases cortas.</p>
+
+  <div class="callout prose">
+    <p><strong>Para qué sirve esta página.</strong> Es una puerta de entrada a los <a href="unidad2.html">apuntes completos de la Unidad 2</a>. No los reemplaza: para el examen tenés que estudiar los apuntes. Cada parte de esta página te dice qué sección de los apuntes leer después.</p>
+  </div>
+
+  <article class="prose lf">
+
+    <h2>1. Qué es un sistema operativo</h2>
+    <p>Un sistema operativo es el programa que maneja la computadora.</p>
+    <p>Se puede entender de dos formas:</p>
+    <ul>
+      <li><strong>En sentido amplio:</strong> el núcleo más las herramientas que lo acompañan, como el escritorio o la terminal.</li>
+      <li><strong>En sentido estricto:</strong> sólo el núcleo. En la materia usamos este sentido.</li>
+    </ul>
+    <p>El sistema operativo cumple dos roles:</p>
+    <ul>
+      <li><strong>Administrador de recursos.</strong> Reparte el procesador, la memoria y los dispositivos entre los programas. Es como un árbitro.</li>
+      <li><strong>Máquina extendida.</strong> Esconde lo difícil del hardware. Por ejemplo, un «archivo» no existe en el disco: es una idea que arma el sistema operativo para que sea fácil guardar datos.</li>
+    </ul>
+    <p>El núcleo trabaja en el <strong>espacio del núcleo</strong>. Ahí puede hacer todo. Los programas comunes trabajan en el <strong>espacio de usuario</strong>. Ahí tienen límites.</p>
+    <p><em>Después leé:</em> <a href="unidad2.html#s1">sección 1 de los apuntes</a>.</p>
+
+    <h2>2. Cómo se comunica con el hardware</h2>
+    <p>El sistema operativo se entera de lo que pasa gracias a las <strong>interrupciones</strong>. Una interrupción es un aviso que hace que el procesador deje lo que está haciendo y atienda otra cosa.</p>
+    <p>Hay tres tipos:</p>
+    <ul>
+      <li><strong>De hardware:</strong> las manda un dispositivo. Ejemplo: apretaste una tecla.</li>
+      <li><strong>De software:</strong> las manda un programa que pide algo al sistema operativo. Ejemplo: abrir un archivo.</li>
+      <li><strong>Trampas:</strong> las genera el procesador cuando hay un error. Ejemplo: una división por cero.</li>
+    </ul>
+    <p>Cuando un programa necesita algo que sólo puede hacer el núcleo, hace una <strong>llamada al sistema</strong>. En ese momento el procesador pasa de modo usuario a modo núcleo.</p>
+    <p><em>Después leé:</em> <a href="unidad2.html#s2">sección 2 de los apuntes</a>.</p>
+
+    <h2>3. Cómo arranca la computadora</h2>
+    <p>El arranque tiene siete pasos, en este orden:</p>
+    <ol>
+      <li>Se enciende la computadora y se carga el firmware (BIOS o UEFI).</li>
+      <li>El firmware revisa el hardware. Esta revisión se llama POST.</li>
+      <li>El firmware elige desde qué disco arrancar.</li>
+      <li>Lee cómo está dividido el disco: con MBR o con GPT.</li>
+      <li>Carga el gestor de arranque, por ejemplo GRUB.</li>
+      <li>El gestor de arranque carga el núcleo.</li>
+      <li>El núcleo prepara todo y aparece el entorno del usuario.</li>
+    </ol>
+    <p><em>Después leé:</em> <a href="unidad2.html#s3">sección 3 de los apuntes</a>.</p>
+
+    <h2>4. Cómo maneja la entrada, la salida y la memoria</h2>
+    <p>Los programas no hablan directo con los dispositivos. Pasan por capas: el programa, las bibliotecas, el sistema operativo, los controladores y, al final, el hardware.</p>
+    <p>El procesador tiene <strong>anillos de protección</strong>. El anillo 0 es el del núcleo y tiene todo el poder. Las aplicaciones están en el anillo 3, el que tiene menos poder.</p>
+    <p>Con la memoria, el sistema operativo tiene que resolver dos problemas:</p>
+    <ul>
+      <li><strong>Protección:</strong> que un programa no pueda tocar la memoria de otro.</li>
+      <li><strong>Reubicación:</strong> que un programa pueda funcionar en cualquier lugar libre de la memoria.</li>
+    </ul>
+    <p>Hay dos formas de hacerlo:</p>
+    <ul>
+      <li><strong>Intercambio (swapping):</strong> mueve programas enteros entre la memoria y el disco. Es lento si los programas son grandes.</li>
+      <li><strong>Paginación:</strong> corta cada programa en partes iguales, llamadas páginas. Las páginas se pueden guardar en cualquier lugar libre de la memoria, aunque no estén juntas. Una tabla de páginas anota dónde quedó cada una.</li>
+    </ul>
+    <p><em>Después leé:</em> <a href="unidad2.html#s4">sección 4 de los apuntes</a>.</p>
+
+    <h2>5. Cómo maneja los procesos</h2>
+    <p>Un <strong>programa</strong> es un archivo guardado. Un <strong>proceso</strong> es ese programa mientras se ejecuta. Un <strong>hilo</strong> es una parte de un proceso que puede ejecutarse por su cuenta.</p>
+    <p>Un proceso puede estar en tres estados:</p>
+    <ul>
+      <li><strong>Listo:</strong> está esperando que le toque el procesador.</li>
+      <li><strong>En ejecución:</strong> está usando el procesador.</li>
+      <li><strong>Bloqueado:</strong> está esperando algo de afuera, por ejemplo que termine de leer un archivo.</li>
+    </ul>
+    <p>Así cambia de estado:</p>
+    <ul>
+      <li>De listo a en ejecución: lo elige el planificador.</li>
+      <li>De en ejecución a listo: se le terminó su turno (interrupción de reloj).</li>
+      <li>De en ejecución a bloqueado: pidió algo que tarda.</li>
+      <li>De bloqueado a listo: llegó lo que esperaba.</li>
+    </ul>
+    <p><strong>Ojo:</strong> un proceso bloqueado nunca pasa directo a en ejecución. Primero vuelve a listo.</p>
+    <p><em>Después leé:</em> <a href="unidad2.html#s5">sección 5 de los apuntes</a>.</p>
+
+    <h2>Palabras para recordar</h2>
+    <dl>
+      <dt>Núcleo (kernel)</dt><dd>La parte central del sistema operativo. Controla el hardware.</dd>
+      <dt>Interrupción</dt><dd>Un aviso que hace que el procesador atienda otra cosa.</dd>
+      <dt>Llamada al sistema</dt><dd>El pedido de un programa al núcleo.</dd>
+      <dt>Firmware</dt><dd>El programa que viene en la placa madre y arranca la máquina: BIOS o UEFI.</dd>
+      <dt>Página</dt><dd>Cada parte de igual tamaño en que se corta un proceso para guardarlo en la memoria.</dd>
+      <dt>Planificador</dt><dd>La parte del sistema operativo que elige qué proceso usa el procesador.</dd>
+    </dl>
+
+    <p class="section-intro">Versión en lectura fácil hecha a partir de los apuntes de cátedra, con ayuda de IA y revisada por el docente. Licencia CC BY-SA 4.0, como los apuntes.</p>
+  </article>
+  </main>
+
+  <footer class="site-footer">
+    <span>Martin Aristiaran · Portafolio docente</span>
+    <span>Sistemas Operativos 1</span>
+  </footer>
+
+</div>
+</body>
+</html>

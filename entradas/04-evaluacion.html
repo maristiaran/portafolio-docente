@@ -21,25 +21,179 @@
     </nav>
   </header>
 
+  <main id="contenido">
+
   <p class="breadcrumb"><a href="../index.html">Inicio</a> / <a href="../index.html#recorrido">Recorrido B2</a> / Entrada 4</p>
 
   <div class="entry-head">
-    <div class="step-meta"><span>Módulo 3 · Evaluación avanzada</span><span class="status">En preparación</span></div>
+    <div class="step-meta"><span>Módulo 3 · Evaluación avanzada</span><span class="status done">Publicada</span></div>
     <h1>Evaluar en tiempos de IA</h1>
-    <p class="lead">Evaluación auténtica, retroalimentación e integridad académica en Sistemas Operativos 1.</p>
+    <p class="lead">Rediseño de la evaluación de la Unidad 1 de Sistemas Operativos 1: instalar dos sistemas operativos con arranque dual y documentarlo como lo haría un técnico.</p>
   </div>
 
-  <!-- Los recuadros punteados (class="borrador") son guías: borralos a medida que escribís cada sección. -->
   <article class="prose">
 
-    <h2>Consigna del módulo</h2>
-    <div class="borrador"><strong>Para completar.</strong> Revisá la consigna de la Clase 3 en el aula virtual y armá aquí las secciones que pida. Ejes del módulo: evaluación auténtica, rol docente en la retroalimentación, integridad académica con IA y escalas de uso responsable de herramientas generativas.</div>
+    <h2>Encuadre</h2>
+    <table>
+      <tbody>
+        <tr><th scope="row">Espacio curricular</th><td>Sistemas Operativos 1, Tecnicatura Superior en Desarrollo de Software, IES 9-010 Rosario Vera Peñaloza.</td></tr>
+        <tr><th scope="row">Destinatarios</th><td>Estudiantes de primer año, con formación previa muy diversa: algunos ya instalaron sistemas, otros nunca abrieron la BIOS.</td></tr>
+        <tr><th scope="row">Tema</th><td>Unidad 1 del programa: proceso de arranque (BIOS, UEFI, particiones, arranque seguro) e instalación de sistemas operativos (particiones, arranque dual, máquinas virtuales).</td></tr>
+        <tr><th scope="row">Instancia</th><td>Integradora de la Unidad 1, con devolución formativa antes de la nota.</td></tr>
+        <tr><th scope="row">Punto de partida</th><td>Una evaluación que diseñé en el Nivel B1 y que <strong>todavía no apliqué</strong>. Este rediseño queda listo para la próxima cursada.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>La versión inicial</h2>
+    <p>En el B1 armé una <a href="https://sites.google.com/mendoza.edu.ar/sistemas-operativos-1-9010/m%C3%B3dulo-3" target="_blank" rel="noopener">secuencia didáctica en cinco fases</a>: clase invertida, exploración en equipos, instalación guiada con errores simulados, instalación independiente y un e-Portfolio con capturas, descripción del proceso y una reflexión sobre errores y soluciones. La evaluación decía sólo esto: «basada en la calidad del e-Portfolio».</p>
+    <p>Al revisarla con los criterios del módulo encontré tres huecos:</p>
+    <ul>
+      <li><strong>No había instrumento.</strong> Sin rúbrica, «calidad» quedaba librado a mi criterio del momento, y el estudiante no sabía qué se esperaba.</li>
+      <li><strong>No decía nada sobre IA.</strong> Hoy un asistente puede escribir la descripción del proceso y la reflexión completas. Con capturas que se pueden bajar de internet, el e-Portfolio no prueba que el estudiante haya instalado nada.</li>
+      <li><strong>Todos hacían lo mismo.</strong> Mismos sistemas, mismos recursos: un trabajo se puede copiar de otro.</li>
+    </ul>
+
+    <h2>Resultado de aprendizaje y evidencias</h2>
+    <p><strong>Al terminar, el estudiante instala dos sistemas operativos con arranque dual en una máquina virtual, toma las decisiones de particionado y firmware que corresponden a un caso dado, resuelve los errores que aparecen y explica por qué funcionó.</strong></p>
+    <p>Evidencias esperadas:</p>
+    <ul>
+      <li>La máquina virtual funcionando, con el menú de arranque que deja elegir entre Windows 11 y Ubuntu.</li>
+      <li>Una bitácora con capturas de cada paso, donde se vea la fecha y la hora del sistema.</li>
+      <li>El esquema de particiones final (salida de <code>lsblk</code> o de <code>sudo fdisk -l</code>) explicado con palabras propias.</li>
+      <li>Al menos un error real del proceso: qué pasó, qué probó y cómo lo resolvió.</li>
+      <li>Una defensa oral de cinco minutos.</li>
+    </ul>
+
+    <h2>Por qué la tarea es auténtica</h2>
+    <table>
+      <thead><tr><th>Dimensión</th><th>Cómo aparece en la tarea</th></tr></thead>
+      <tbody>
+        <tr><td>Realismo</td><td>La consigna es un pedido de un cliente: un estudio contable necesita una máquina con Windows 11 para el software de AFIP y Ubuntu para el desarrollador. Windows 11 exige TPM 2.0, arranque seguro y UEFI, así que los errores no son simulados: aparecen si no se configura bien.</td></tr>
+        <tr><td>Relevancia</td><td>Instalar, particionar y documentar es tarea diaria de soporte técnico, uno de los primeros trabajos que consiguen los egresados, y la base de cualquier entorno de desarrollo.</td></tr>
+        <tr><td>Proximidad ecológica</td><td>Se trabaja con las herramientas reales (VirtualBox, imágenes oficiales, la terminal) y con los recursos que el estudiante tenga en su computadora: el caso cambia según la RAM y el disco disponibles.</td></tr>
+        <tr><td>Enculturación identitaria</td><td>La bitácora sigue el formato de un informe técnico, y la defensa simula entregarle el trabajo a un compañero que lo va a mantener. El estudiante practica hablar y escribir como técnico.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Nivel de uso de IA: AIAS 3</h2>
+    <p>Uso la escala AIAS (<em>AI Assessment Scale</em>, Perkins, Roe, Furze y MacVaugh). Habilito el <strong>nivel 3, IA colaborando con revisión</strong>: el estudiante puede usar un asistente para entender un mensaje de error, buscar requisitos o pedir una explicación, pero cada cosa que la IA le diga la tiene que probar en su máquina y contarla con sus palabras.</p>
+    <table>
+      <thead><tr><th>Se puede delegar en la IA</th><th>Lo supervisa y decide el estudiante</th></tr></thead>
+      <tbody>
+        <tr><td>Interpretar un mensaje de error y proponer causas posibles.</td><td>Probar cada causa en la máquina virtual y descartar las que no son.</td></tr>
+        <tr><td>Explicar qué es TPM, GPT o el arranque seguro.</td><td>Decidir el esquema de particiones para su caso y justificarlo.</td></tr>
+        <tr><td>Revisar la redacción de la bitácora.</td><td>El contenido de la bitácora: los pasos, las capturas y lo que pasó.</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Por qué no menos:</strong> prohibir la IA (nivel 1) no se puede controlar en una tarea que se hace en casa, y además va contra la práctica profesional: un técnico de soporte busca los errores en internet y en asistentes. <strong>Por qué no más:</strong> en el nivel 4 la IA podría hacer todo el razonamiento, y lo que evalúo es justamente que el estudiante entienda qué pasa en el arranque. El límite lo marca la defensa oral: lo que no puede explicar, no lo aprendió.</p>
+
+    <h2>El instrumento: rúbrica</h2>
+    <p>Valora el proceso, el producto y el juicio sobre la IA. Cada criterio tiene tres niveles.</p>
+    <div class="table-scroll">
+    <table>
+      <thead><tr><th>Criterio</th><th>Logrado</th><th>En proceso</th><th>Inicial</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Producto</strong> (25 %): la instalación funciona</td><td>Arrancan los dos sistemas desde el menú; la configuración (UEFI, TPM, recursos) coincide con el caso.</td><td>Arrancan los dos, pero algún parámetro no coincide con el caso o no está justificado.</td><td>Arranca uno solo, o no arranca.</td></tr>
+        <tr><td><strong>Proceso</strong> (25 %): la bitácora</td><td>Todos los pasos tienen captura con fecha y hora, en orden, con una línea que dice qué se hizo y por qué.</td><td>Faltan pasos, o las capturas no muestran fecha y hora.</td><td>Capturas sueltas, sin explicación.</td></tr>
+        <tr><td><strong>Comprensión</strong> (25 %): particiones y arranque</td><td>Explica el esquema de particiones final y qué hace el gestor de arranque, con vocabulario de la unidad.</td><td>Describe lo que ve, pero no explica por qué.</td><td>Copia la salida del comando sin explicarla.</td></tr>
+        <tr><td><strong>Juicio sobre la IA</strong> (15 %)</td><td>Declara qué le preguntó a la IA, qué le sirvió, qué estaba mal o no aplicaba a su caso, y cómo lo comprobó.</td><td>Declara el uso, pero no dice qué verificó.</td><td>No declara, o declara «la usé para todo» sin detalle.</td></tr>
+        <tr><td><strong>Defensa oral</strong> (10 %)</td><td>Reproduce el error que eligió y lo resuelve en vivo, explicando cada paso.</td><td>Lo resuelve con ayuda, o explica a medias.</td><td>No puede reproducir ni explicar lo que documentó.</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <h3>Cómo se da la devolución</h3>
+    <p>En dos momentos. Primero, una devolución intermedia sobre la bitácora a mitad de camino, antes de la nota, con el formato de mi meme de la insignia: qué venías haciendo bien, qué viene ahora y en qué prestar atención. Después, la rúbrica completa marcada, con un comentario por criterio y una pregunta para la defensa.</p>
+
+    <h2>Verificar autoría y comprensión sin castigar</h2>
+    <p>No uso detectores de texto generado por IA: dan falsos positivos, no prueban nada y además implican subir los trabajos de los estudiantes a un servicio externo. En su lugar, cuatro estrategias que forman parte de la tarea y no la vigilan desde afuera:</p>
+    <ol>
+      <li><strong>Evidencias del proceso.</strong> Las capturas con la fecha y la hora del sistema muestran que el trabajo se hizo y en qué orden. No hace falta que sean perfectas: valen también las de los errores.</li>
+      <li><strong>Defensa oral corta.</strong> Cinco minutos en clase, con su propia máquina virtual: reproduce un error de su bitácora y lo resuelve. No es un examen sorpresa; está anunciada desde la consigna y es parte de la nota.</li>
+      <li><strong>Tarea diversificada.</strong> Cada estudiante recibe un caso con datos distintos (tamaño de disco, porcentaje para cada sistema, firmware). Dos trabajos iguales no pueden estar bien a la vez.</li>
+      <li><strong>Declaración de uso de IA.</strong> Declarar el uso no baja la nota: la baja no declararlo o no verificar lo que la IA dijo.</li>
+    </ol>
+    <h3>Resguardo de los datos</h3>
+    <ul>
+      <li>El e-Portfolio se arma en Google Sites con la cuenta institucional <code>@mendoza.edu.ar</code>, compartido sólo con el docente.</li>
+      <li>La consigna pide recortar las capturas para que no se vean correos, nombres de usuario reales ni claves de producto.</li>
+      <li>Las notas y las devoluciones se comunican de forma individual, nunca en un listado público.</li>
+      <li>Si comparto ejemplos de bitácoras con otros cursos, van sin datos que identifiquen al autor y con su permiso (Ley 25.326).</li>
+    </ul>
+
+    <h2>La consigna, tal como la recibe el estudiante</h2>
+    <blockquote>
+      <p><strong>Trabajo integrador de la Unidad 1: «Una máquina, dos sistemas»</strong></p>
+      <p>Un estudio contable te contrata para preparar una computadora. La contadora necesita Windows 11 para el software de AFIP; el desarrollador del estudio necesita Ubuntu. Tienen una sola máquina y quieren elegir el sistema al encender.</p>
+      <p>Lo vas a hacer en una máquina virtual de VirtualBox, con los datos de tu caso (los encontrás en la tabla de casos, buscando tu número de lista): tamaño del disco, qué porcentaje va a cada sistema y si el estudio quiere arranque seguro.</p>
+      <p><strong>Qué entregás</strong>, en tu Google Sites institucional, compartido conmigo:</p>
+      <ol>
+        <li>Una bitácora con una captura por paso, donde se vea la fecha y la hora, y una línea que diga qué hiciste y por qué.</li>
+        <li>La salida de <code>lsblk</code> desde Ubuntu y tu explicación: qué es cada partición y para qué está.</li>
+        <li>Un error que te haya pasado de verdad: qué viste, qué probaste y cómo lo resolviste. Si no te pasó ninguno, provocá uno (por ejemplo, desactivá el TPM) y contalo.</li>
+        <li>Tu declaración de uso de IA (plantilla abajo).</li>
+      </ol>
+      <p><strong>Sobre la IA:</strong> podés usar un asistente para entender errores o conceptos. Lo que te diga, probalo en tu máquina y contalo con tus palabras. Declararlo no te baja la nota.</p>
+      <p><strong>Defensa:</strong> en la clase siguiente a la entrega, cinco minutos con tu máquina virtual: vas a reproducir el error de tu bitácora y resolverlo.</p>
+      <p><strong>Cuidá tus datos:</strong> recortá las capturas para que no se vean tu correo, tu usuario real ni claves.</p>
+      <p>Te devuelvo comentarios sobre la bitácora a mitad de camino, antes de la nota. La rúbrica está publicada junto a esta consigna.</p>
+    </blockquote>
+
+    <h3>Plantilla de declaración de uso de IA</h3>
+    <pre class="prompt">Declaración de uso de IA
+
+1. ¿Usaste alguna herramienta de IA? (Sí / No)
+2. ¿Cuál? (nombre de la herramienta)
+3. ¿Para qué? Marcá las que correspondan:
+   [ ] entender un mensaje de error
+   [ ] entender un concepto (TPM, GPT, UEFI, gestor de arranque…)
+   [ ] revisar la redacción de la bitácora
+   [ ] otra: ______
+4. Copiá una pregunta que le hiciste, tal como la escribiste.
+5. ¿Qué te respondió que te sirvió?
+6. ¿Algo de lo que te dijo estaba mal o no servía para tu caso? ¿Cómo te diste cuenta?
+7. ¿Cómo comprobaste en tu máquina virtual lo que te dijo?</pre>
+
+    <h2>Antes y después</h2>
+    <table>
+      <thead><tr><th>Aspecto</th><th>Versión inicial (B1)</th><th>Versión mejorada (B2)</th></tr></thead>
+      <tbody>
+        <tr><td>Instrumento</td><td>«Calidad del e-Portfolio».</td><td>Rúbrica de cinco criterios, publicada con la consigna.</td></tr>
+        <tr><td>IA</td><td>No se menciona.</td><td>Nivel AIAS 3, con límites explícitos y declaración obligatoria.</td></tr>
+        <tr><td>Autenticidad</td><td>«Prácticas auténticas» sin caso concreto.</td><td>Pedido de un cliente, con requisitos reales de Windows 11.</td></tr>
+        <tr><td>Autoría</td><td>Sin estrategias.</td><td>Capturas con fecha y hora, casos distintos, defensa oral.</td></tr>
+        <tr><td>Devolución</td><td>Al final, individual.</td><td>Intermedia y final, con formato fijo.</td></tr>
+        <tr><td>Datos</td><td>Sin previsiones.</td><td>Cuenta institucional, capturas recortadas, devoluciones individuales.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Cómo usé la IA</h2>
+    <p>Usé un asistente de IA conversacional (Claude). Le pedí que leyera la secuencia original de mi portafolio B1 y que la revisara con los criterios del módulo: autenticidad en cuatro dimensiones, escala AIAS, rúbrica que incluya el juicio sobre la IA y estrategias no punitivas de verificación. Encontró los tres huecos de la versión inicial y redactó un primer borrador de todo lo de esta página: la rúbrica, la consigna y la plantilla.</p>
+    <p>Yo revisé el borrador y decidí qué quedaba. Confirmé que la evaluación nunca se aplicó, así que la presento como diseño y no como experiencia. La responsabilidad sobre la propuesta es mía.</p>
+    <p>Prompt usado: «Esta es una evaluación que diseñé para Sistemas Operativos 1 [secuencia del B1]. Revisala con los criterios del Módulo 3: autenticidad (realismo, relevancia, proximidad ecológica, enculturación identitaria), nivel de uso de IA según AIAS con justificación, rúbrica que valore proceso, producto y juicio sobre la IA, al menos dos estrategias no punitivas para verificar autoría, resguardo de datos, consigna para el estudiante y plantilla de declaración de IA. Marcá qué le falta a la versión original.»</p>
+
+    <h2>Reflexión: evaluar en tiempos de IA</h2>
+    <p>Cuando pienso en la IA en la evaluación de SO1, lo que más me preocupa es que los estudiantes memoricen frases más o menos hechas de lo que tienen que responder en el examen y aprueben así, sin comprender a fondo cómo se relacionan los conceptos.</p>
+    <p>En este rediseño eso se ataca desde la tarea y no desde la vigilancia. La rúbrica tiene un criterio de comprensión que pide explicar el porqué y no sólo describir. El error de la bitácora es propio y distinto en cada caso. Y la defensa oral obliga a reproducir y resolver un problema en vivo, algo que no se responde con una frase memorizada. Con el tamaño de mis grupos, la defensa de cinco minutos por estudiante es posible.</p>
+    <p>No tengo objeciones a los cambios respecto de la versión del B1. La evaluación todavía no se aplicó: los resultados quedan para la próxima cursada.</p>
+
+    <h2>Próximos pasos</h2>
+    <ul>
+      <li>Armar la tabla de casos (un caso por número de lista) y publicar la consigna y la rúbrica en el aula al inicio de la Unidad 1 de la próxima cursada.</li>
+      <li>Después de aplicarla, mirar los errores que declararon los estudiantes: muestran dónde se traba el tema del arranque y sirven para ajustar las clases 2 a 4.</li>
+    </ul>
 
     <h2>Insignia 1: mi meme</h2>
     <p>Elegí el eje <strong>retroalimentación significativa</strong>. Una devolución como «Muy bien, siga así» se parece a un GPS que te felicita justo antes de una rotonda de cinco salidas: suena amable, pero no te dice por dónde seguir. Una buena devolución, como un buen GPS, dice qué venías haciendo bien, qué viene ahora y en qué tenés que prestar atención.</p>
     <figure style="margin:1.5rem 0">
       <img src="../assets/insignia1-meme.png" alt="Meme en dos paneles con pantallas de GPS frente a una rotonda de cinco salidas. A la izquierda, el GPS solo dice «Muy bien, siga así» y hay signos de pregunta en cada salida; el estudiante pone cara de desconcierto. A la derecha, el GPS indica «En la rotonda, tomá la 3.ª salida. Venías bien hasta acá. Ojo: después se angosta el carril» y marca el recorrido; el estudiante se ve aliviado. Texto: una devolución que dice dónde estás y cómo seguir." style="width:100%;max-width:560px;height:auto;border-radius:12px;border:1px solid var(--line)">
     </figure>
+
+    <h2>Enlaces</h2>
+    <ul>
+      <li><a href="https://sites.google.com/mendoza.edu.ar/sistemas-operativos-1-9010/m%C3%B3dulo-3" target="_blank" rel="noopener">Secuencia original (portafolio B1, Módulo 3)</a></li>
+      <li><a href="https://sites.google.com/mendoza.edu.ar/sistemas-operativos-1-9010/programa" target="_blank" rel="noopener">Programa de Sistemas Operativos 1</a></li>
+      <li><a href="https://aiassessmentscale.com/" target="_blank" rel="noopener">AI Assessment Scale (AIAS)</a></li>
+    </ul>
   </article>
 
   <div class="pill-nav">
@@ -47,9 +201,11 @@
     <a href="../index.html#recorrido">Volver al recorrido</a>
   </div>
 
+  </main>
+
   <footer class="site-footer">
     <span>Martin Aristiaran · Portafolio docente</span>
-    <span>Entrada 4 de 4 · Recorrido B2</span>
+    <span>Entrada 4 de 6 · Recorrido B2</span>
   </footer>
 
 </div>

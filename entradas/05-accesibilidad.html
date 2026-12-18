@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apuntes para todos: DUA y accesibilidad — Portafolio docente</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site-header">
+    <a class="brand" href="../index.html">Martin Aristiaran</a>
+    <nav class="top-nav" aria-label="Principal">
+      <a href="../index.html#recorrido" aria-current="page">Recorrido B2</a>
+      <a href="../index.html#materiales">Materiales</a>
+      <a href="https://github.com/maristiaran/portafolio-docente" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="contenido">
+  <p class="breadcrumb"><a href="../index.html">Inicio</a> / <a href="../index.html#recorrido">Recorrido B2</a> / Entrada 5</p>
+
+  <div class="entry-head">
+    <div class="step-meta"><span>Módulo 4 · DUA y accesibilidad</span><span class="status done">Publicada</span></div>
+    <h1>Apuntes para todos</h1>
+    <p class="lead">Medí las barreras de los apuntes de la Unidad 2 de SO1, arreglé las que pude y rediseñé la propuesta con el Diseño Universal para el Aprendizaje, sin bajar la exigencia.</p>
+  </div>
+
+  <article class="prose">
+
+    <h2>Punto de partida</h2>
+    <table>
+      <tbody>
+        <tr><th scope="row">Espacio curricular</th><td>Sistemas Operativos 1, Tecnicatura Superior en Desarrollo de Software, IES 9-010.</td></tr>
+        <tr><th scope="row">Destinatarios</th><td>Estudiantes de primer año, con formación previa muy diversa.</td></tr>
+        <tr><th scope="row">Tema</th><td>Unidad 2: funcionamiento de un sistema operativo (núcleo, interrupciones, arranque, memoria y procesos).</td></tr>
+        <tr><th scope="row">Objetivo de aprendizaje</th><td>Explicar cómo el sistema operativo media entre los programas y el hardware, relacionando los conceptos de la unidad entre sí. El objetivo no dice «leer el apunte» ni «responder por escrito»: se puede alcanzar por más de un camino.</td></tr>
+        <tr><th scope="row">Propuesta original</th><td>Un apunte en PDF de 26 páginas, exportado desde LibreOffice Writer, con cuatro figuras. Es el material base de la unidad y la única forma en que se presentaba el contenido.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Las barreras, medidas</h2>
+    <p>Revisé el PDF por dentro (su estructura de etiquetas, sus metadatos y sus figuras) y lo recorrí como lo haría alguien que usa un lector de pantalla o que navega por los títulos. También revisé la página de clases del aula. Lo que encontré, ordenado por prioridad según el impacto:</p>
+    <div class="table-scroll">
+    <table>
+      <thead><tr><th>Barrera medida</th><th>Quiénes quedan afuera</th><th>Tecnología de apoyo</th><th>Criterio WCAG 2.2</th><th>Prioridad</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Las 4 figuras no tienen texto alternativo.</strong> Las 8 etiquetas <code>Figure</code> del PDF están vacías.</td><td>Estudiantes ciegos o con baja visión severa: las figuras de interrupciones y de estados de un proceso explican relaciones que el texto no repite completas.</td><td>Lector de pantalla (NVDA, TalkBack)</td><td>1.1.1 Contenido no textual (A)</td><td>Alta</td></tr>
+        <tr><td><strong>Los títulos no son títulos.</strong> El apunte tiene 53 títulos numerados, pero en la estructura sólo hay 7 etiquetas de encabezado; el resto es texto en negrita. Tiene 5 marcadores para 53 secciones.</td><td>Quien usa lector de pantalla no puede saltar de sección en sección; cualquiera que lo lea en el celular tiene que bajar 26 páginas para encontrar una.</td><td>Lector de pantalla, navegación por marcadores</td><td>1.3.1 Información y relaciones (A); 2.4.6 Encabezados (AA)</td><td>Alta</td></tr>
+        <tr><td><strong>El índice no tiene enlaces</strong> y el documento no tiene título en sus metadatos.</td><td>Todos, y en especial quien lee en el celular o con magnificador.</td><td>Magnificador de pantalla, lector de pantalla</td><td>2.4.5 Múltiples vías (AA); 2.4.2 Titulado (A)</td><td>Media</td></tr>
+        <tr><td><strong>La figura 3 distingue los dos procesos sólo por color</strong> (amarillo y rosa), y su texto mide unos 5 puntos.</td><td>Estudiantes con daltonismo o baja visión.</td><td>Magnificador, filtros de color</td><td>1.4.1 Uso del color (A); 1.4.4 Cambio de tamaño del texto (AA)</td><td>Media</td></tr>
+        <tr><td><strong>La figura 2 tiene el texto en inglés</strong> y como imagen («Ring 0», «Device drivers», «Most privileged»).</td><td>Quien no lee inglés; el lector de pantalla y el traductor no pueden leerlo.</td><td>Lector de pantalla, traductor</td><td>1.4.5 Imágenes de texto (AA); 3.1.2 Idioma de las partes (AA)</td><td>Media</td></tr>
+        <tr><td><strong>Texto denso y justificado</strong>: 26 páginas, unas 5.600 palabras, sin resumen ni glosario. El índice de legibilidad INFLESZ da 58 (lectura «normal», pero con mucho vocabulario técnico nuevo).</td><td>Estudiantes con dislexia o dificultades de atención, y quienes llegan sin formación en informática.</td><td>Lectores de texto en voz alta, resaltadores</td><td>1.4.8 Presentación visual (AAA); pauta DUA de comprensión</td><td>Media</td></tr>
+        <tr><td><strong>En el aula (Google Sites):</strong> el logo enlaza a la portada pero su imagen no tiene texto alternativo, así que el enlace no tiene nombre; en la página de clases, los enlaces muestran la dirección completa en lugar de decir adónde llevan.</td><td>Quien usa lector de pantalla escucha «enlace» o una URL larga, letra por letra.</td><td>Lector de pantalla</td><td>2.4.4 Propósito de los enlaces (A); 4.1.2 Nombre, función, valor (A)</td><td>Media</td></tr>
+        <tr><td><strong>Los videos de las clases</strong> están en YouTube; desde la página no se puede saber si tienen subtítulos revisados. <em>A confirmar.</em></td><td>Estudiantes sordos o con hipoacusia; quien estudia sin audio.</td><td>Subtítulos</td><td>1.2.2 Subtítulos grabados (A)</td><td>A confirmar</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2>El rediseño con DUA</h2>
+    <p>El objetivo y los criterios de evaluación no cambian. Cambian los caminos para llegar.</p>
+    <h3>Múltiples formas de representación</h3>
+    <ul>
+      <li><strong>Versión web de los apuntes</strong> con títulos navegables, índice enlazado y las figuras redibujadas como gráficos con descripción. Se lee en el celular, se agranda sin perder el formato y la lee bien un lector de pantalla (pauta DUA 1: opciones para la percepción).</li>
+      <li><strong>Una versión en lectura fácil</strong> de toda la unidad, con frases cortas y un glosario. Funciona como puerta de entrada: cada parte termina indicando qué sección de los apuntes completos leer después (pauta DUA 2: lenguaje y símbolos).</li>
+      <li>El <strong>PDF corregido</strong> sigue disponible para quien prefiere imprimir o leer sin conexión.</li>
+    </ul>
+    <h3>Múltiples formas de acción y expresión</h3>
+    <ul>
+      <li>En el <strong>punto de control</strong> de la <a href="../materias/so1/ruta-unidad2.html">ruta de la Unidad 2</a> (explicar qué pasa cuando un programa llama a <code>read()</code>), el estudiante elige cómo responde: por escrito, con un audio de hasta dos minutos o con un diagrama comentado. Se evalúa la explicación, no el formato (pauta DUA 5: expresión y comunicación).</li>
+      <li>Los <strong>simuladores</strong> de planificación y de paginación de la ruta permiten mostrar que se entiende haciendo, y no sólo escribiendo (pauta DUA 4: acción física).</li>
+    </ul>
+    <h3>Múltiples formas de implicación</h3>
+    <ul>
+      <li>La <strong>bifurcación</strong> de la ruta entre refuerzo y profundización deja que cada uno elija según dónde está, sin quedar expuesto frente al grupo (pauta DUA 7: elección y autonomía).</li>
+      <li>El <a href="03-tutor-ia.html">tutor con IA</a> ofrece un primer interlocutor para las dudas «demasiado básicas» que no llegan al foro, y la evaluación del <a href="04-evaluacion.html">Módulo 3</a> parte de un caso de trabajo real (pauta DUA 8: esfuerzo y persistencia; pauta 7: relevancia).</li>
+    </ul>
+    <h3>Ajustes individuales</h3>
+    <p>Lo anterior está pensado para todos. Si un estudiante necesita algo más (más tiempo, otro formato, un material adaptado), lo pide por el canal que se explica abajo, y el ajuste se acuerda en forma individual y confidencial.</p>
+
+    <h2>Recursos arreglados: antes y después</h2>
+    <h3>1. El PDF de los apuntes</h3>
+    <table>
+      <thead><tr><th>Aspecto</th><th>Antes</th><th>Después</th></tr></thead>
+      <tbody>
+        <tr><td>Texto alternativo</td><td>0 de 4 figuras.</td><td>4 de 4, con la descripción de cada diagrama y sus flechas.</td></tr>
+        <tr><td>Marcadores</td><td>5 (sólo las unidades).</td><td>53, uno por título, y el PDF abre con el panel de marcadores.</td></tr>
+        <tr><td>Título del documento</td><td>Ninguno: la ventana mostraba el nombre del archivo.</td><td>«Apuntes de la Unidad 2: Funcionamiento de un sistema operativo».</td></tr>
+        <tr><td>Fondos de figura</td><td>Etiquetados como figura (un lector anunciaba 8 figuras).</td><td>Etiquetados como bloque neutro: se anuncian 4 figuras, las reales.</td></tr>
+      </tbody>
+    </table>
+    <p><a href="../materias/so1/Apuntes_SO1_Unidad2_accesible.pdf">Descargar el PDF corregido (26 páginas)</a></p>
+
+    <h3>2. La versión web de los apuntes</h3>
+    <p>La armé en el Módulo 1 como texto base de la ruta. En este módulo la revisé con un validador automático y a mano:</p>
+    <table>
+      <thead><tr><th>Aspecto</th><th>Antes</th><th>Después</th></tr></thead>
+      <tbody>
+        <tr><td>Región principal</td><td>No tenía: el lector de pantalla no podía saltar al contenido. Pasaba en todas las páginas del sitio.</td><td>Todas las páginas tienen su región <code>main</code>.</td></tr>
+        <tr><td>Subtítulos de la sección 4.2</td><td>5 subtítulos (4.2.2.1 a 4.2.3.2) eran párrafos en negrita.</td><td>Son encabezados de nivel 5: aparecen al navegar por títulos.</td></tr>
+        <tr><td>Figuras</td><td>Redibujadas en español y con rótulos (el proceso A y el B ya no se distinguen sólo por color), pero el lector de pantalla sólo anunciaba un título corto, como «Estados de un proceso».</td><td>Cada figura tiene además una descripción completa de sus elementos y flechas.</td></tr>
+        <tr><td>Validador automático (axe-core 4.10)</td><td>2 tipos de error en cada página.</td><td>0 errores en las 7 páginas revisadas.</td></tr>
+      </tbody>
+    </table>
+    <p><a href="../materias/so1/unidad2.html">Ver los apuntes en la web</a></p>
+
+    <h3>3. La Unidad 2 en lectura fácil</h3>
+    <p>Un recurso nuevo: toda la unidad en unas 900 palabras, con frases cortas, una idea por frase, ejemplos cotidianos y un glosario de seis términos. El índice INFLESZ (aproximado) pasa de 58 en el apunte a 77, de «normal» a «bastante fácil». La página dice en el primer párrafo que no reemplaza los apuntes: la exigencia está en el examen, no en el material de entrada.</p>
+    <p><a href="../materias/so1/unidad2-lectura-facil.html">Ver la Unidad 2 en lectura fácil</a></p>
+
+    <h3>Lo que no se pudo arreglar desde afuera</h3>
+    <ul>
+      <li><strong>Los títulos del PDF</strong> siguen sin ser encabezados en su estructura; los marcadores compensan la navegación, pero el arreglo de fondo es aplicar los estilos «Título 1» a «Título 4» en el archivo de Writer y exportarlo de nuevo como PDF etiquetado.</li>
+      <li><strong>Las figuras 2 y 3 del PDF</strong> siguen con texto en inglés y colores como única diferencia. En la versión web ya están redibujadas; en el PDF habría que reemplazarlas desde el archivo original.</li>
+      <li><strong>El aula en Google Sites</strong>: los arreglos (texto alternativo del logo y enlaces que digan adónde llevan) se hacen desde el editor del sitio. Quedan en los próximos pasos.</li>
+    </ul>
+
+    <h2>Cómo usé la IA para la accesibilidad</h2>
+    <h3>Uso 1: texto alternativo de las figuras</h3>
+    <p><strong>Instrucción:</strong> «Describí esta figura de un apunte de Sistemas Operativos para alguien que no la puede ver. Decí qué elementos hay y qué relación muestran las flechas, con los rótulos tal como aparecen. No interpretes ni agregues contenido que no esté en la figura. Máximo 80 palabras.»</p>
+    <p><strong>Revisión humana:</strong> revisé cada descripción contra la figura y contra el texto del apunte. Dos decisiones pedagógicas quedaron en la descripción: en la figura de estados de un proceso se aclara que no hay flecha de «Bloqueado» a «En ejecución», porque es un error frecuente; en la de paginación se dice que los colores separan los dos procesos, porque en el PDF es la única forma en que la figura lo muestra.</p>
+    <p><strong>Límites:</strong> la IA describe lo que ve, pero no sabe qué es importante para aprender. Eso lo decide el docente.</p>
+
+    <h3>Uso 2: la versión en lectura fácil</h3>
+    <p><strong>Instrucción:</strong> «Con estos apuntes de la Unidad 2, escribí una versión en lectura fácil: frases cortas, una idea por frase, voz activa, vocabulario técnico explicado la primera vez que aparece y un glosario. No agregues contenidos que no estén en los apuntes y no simplifiques los conceptos hasta volverlos incorrectos. Al final de cada sección, indicá qué sección de los apuntes completos hay que leer.»</p>
+    <p><strong>Revisión humana:</strong> revisé cada definición contra los apuntes. El riesgo de la lectura fácil en una materia técnica es simplificar hasta que el concepto queda mal; por eso la página remite siempre al apunte completo.</p>
+
+    <h3>Confidencialidad y transparencia</h3>
+    <p>A la IA sólo le di material mío: los apuntes y las figuras. Ningún dato de estudiantes salió del aula (Ley 25.326). Las dos páginas producidas dicen que se hicieron con ayuda de IA y con revisión docente.</p>
+
+    <h2>La evaluación, también accesible</h2>
+    <ul>
+      <li><strong>Modalidades alternativas:</strong> en el punto de control de la ruta, respuesta escrita, en audio o en un diagrama comentado. En la evaluación integradora del Módulo 3, la defensa oral puede hacerse por escrito en tiempo real si el estudiante lo necesita.</li>
+      <li><strong>Canal para pedir ajustes:</strong> un mensaje privado al docente por el correo institucional, en cualquier momento de la cursada. No hace falta presentar un diagnóstico para pedirlo.</li>
+      <li><strong>Cómo se comunica:</strong> en la primera clase y en la portada del aula, con este texto: «Si algún material o actividad no te resulta accesible, o necesitás otro formato o más tiempo, escribime al correo institucional. Lo resolvemos entre los dos y queda entre nosotros.»</li>
+    </ul>
+    <h3>Plantilla de declaración de accesibilidad y uso de IA</h3>
+    <pre class="prompt">Declaración de accesibilidad de este material
+
+Material: ______
+Formatos disponibles: [ ] web  [ ] PDF  [ ] lectura fácil  [ ] audio  [ ] otro: ___
+Revisado con: [ ] validador automático (cuál: ___)  [ ] revisión manual
+Lo que sabemos que todavía no es accesible: ______
+Uso de IA: se usó [herramienta] para [texto alternativo / lectura fácil / subtítulos / otro].
+Todo lo producido con IA fue revisado por el docente.
+¿Algo no te funciona? Escribí a: ______ (correo institucional del docente)</pre>
+
+    <h2>Verificación</h2>
+    <ul>
+      <li><strong>Automática:</strong> axe-core 4.10 (WCAG 2.0, 2.1 y 2.2, niveles A y AA) sobre las 7 páginas del sitio: 0 errores después de los arreglos. Para el PDF, un control de la estructura confirmó idioma (es-AR), PDF etiquetado, título, 53 marcadores y texto alternativo en las 4 figuras.</li>
+      <li><strong>Manual:</strong> recorrido de los apuntes web sólo con el teclado (cada enlace muestra un foco visible y el orden sigue la lectura), conteo de los 52 encabezados navegables y control de que cada uno de los 53 marcadores del PDF lleve a la página de su sección.</li>
+      <li><strong>Consulta a estudiantes:</strong> todavía no. La cursada terminó antes de este rediseño, así que no pude preguntarles. Queda para el inicio de la próxima, junto con la encuesta del <a href="06-gestion.html">Módulo 5</a>.</li>
+    </ul>
+
+    <h2>Reflexión sobre la inclusión</h2>
+    <p>Sí, mis materiales han sido una barrera para algunos estudiantes. Los contenidos de la Unidad 2 tienen cierta abstracción y están lejos de la experiencia que ellos tienen con las computadoras. Además, no están acostumbrados a profundizar en cómo funcionan las cosas: esperan una utilidad práctica inmediata de cada cosa que aprenden.</p>
+    <p>Lo que más me sorprendió es que mis apuntes ya eran muy simplificados y, a mi juicio, estaban muy bien hechos, y aun así tenían estas barreras.</p>
+    <p>La próxima vez que arme un material voy a extenderlo más, explicando los mismos conceptos de más de una manera para aligerar la lectura, y voy a intentar vincular cada tema con algo práctico, aunque en varios casos sea difícil.</p>
+
+    <h2>Próximos pasos</h2>
+    <ul>
+      <li>En el aula de Google Sites: poner texto alternativo al logo («Sistemas Operativos I, inicio») y cambiar las direcciones largas por enlaces que digan adónde llevan.</li>
+      <li>Revisar en YouTube Studio que los videos de las clases tengan subtítulos y corregir los automáticos.</li>
+      <li>Rehacer el PDF desde Writer con los estilos de título y las figuras redibujadas.</li>
+      <li>Preguntar a los estudiantes, al inicio de la próxima cursada, qué formato usaron y qué les faltó.</li>
+    </ul>
+
+    <h2>Enlaces</h2>
+    <ul>
+      <li><a href="../materias/so1/unidad2.html">Apuntes de la Unidad 2 (web)</a></li>
+      <li><a href="../materias/so1/Apuntes_SO1_Unidad2_accesible.pdf">Apuntes de la Unidad 2 (PDF corregido)</a></li>
+      <li><a href="../materias/so1/unidad2-lectura-facil.html">La Unidad 2 en lectura fácil</a></li>
+      <li><a href="https://www.w3.org/WAI/standards-guidelines/wcag/es" target="_blank" rel="noopener">Pautas WCAG (W3C, en español)</a></li>
+      <li><a href="https://udlguidelines.cast.org/" target="_blank" rel="noopener">Pautas DUA (CAST)</a></li>
+    </ul>
+  </article>
+  </main>
+
+  <nav class="pill-nav" aria-label="Entre entradas">
+    <a href="04-evaluacion.html">← Entrada 4</a>
+    <a href="../index.html#recorrido">Volver al recorrido</a>
+    <a href="06-gestion.html">Entrada 6 →</a>
+  </nav>
+
+  <footer class="site-footer">
+    <span>Martin Aristiaran · Portafolio docente</span>
+    <span>Entrada 5 de 6 · Recorrido B2</span>
+  </footer>
+
+</div>
+</body>
+</html>
